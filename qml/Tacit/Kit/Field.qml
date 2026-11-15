@@ -2,13 +2,14 @@
 import QtQuick
 
 // A line to type in, inside a panel (the search field is the page's own): 36 high, a faint wash of the main
-// ink on the panel's colour, the words in the main ink, a hint in the meta ink while empty (the faint ink fell to
-// Lc 55 on a panel), the caret in the accent. While
+// ink on the panel's colour, the words in the main ink, a hint in the faint ink while empty (in the meta ink it could
+// not be told from words typed or filled in for the person: 1.19 to 1 apart; the faint ink is 6.1 to 1 on the
+// field's ground and 1.7 to 1 from the words), the caret in the accent. While
 // it has the keyboard the accent ring shows (a field always shows where typing goes). Enter sends `accepted`.
 // `input` is the TextInput, for selection ranges and keys. `error` puts the ring (always shown) and the caret in the
 // risk ink and says so to a screen reader. The hint goes once there is text unless `persistentHint`: then it stays as
-// a label at the field's end in the meta ink.
-// `enabled: false` is a field that cannot be used now: the words and the hint in the faint ink, no hover, no caret,
+// a label at the field's end in the faint ink.
+// `enabled: false` is a field that cannot be used now: the words in the faint ink, the hint in the quiet ink, no hover, no caret,
 // no keyboard, not editable, and a screen reader hears it as disabled.
 // A screen reader finds the field as the TextInput itself, which carries the text, the role and the name: `label`,
 // or the hint when there is no label (give one; a field with neither is read as nothing).
@@ -70,12 +71,12 @@ Item {
         id: endHint
         visible: field.persistentHint && input.text !== "" && field.hint !== ""
         anchors { right: parent.right; rightMargin: Kit.tokens.space.m; verticalCenter: parent.verticalCenter }
-        text: field.hint; ink: field.enabled ? "meta" : "faint"
+        text: field.hint; ink: field.enabled ? "faint" : "quiet"
     }
     TacitText {
         visible: input.text === ""
         x: input.x; anchors.verticalCenter: parent.verticalCenter
-        text: field.hint; ink: field.enabled ? "meta" : "faint"
+        text: field.hint; ink: field.enabled ? "faint" : "quiet"
     }
     HoverHandler { id: hover; cursorShape: Qt.IBeamCursor }
 }

@@ -2,14 +2,14 @@
 import QtQuick
 
 // Several lines to type in, inside a panel: the Field's look (a faint wash of the main ink on the panel's
-// colour, the slab corner, words in the main ink, a hint in the meta ink while empty, the caret in the accent, the accent ring
+// colour, the slab corner, words in the main ink, a hint in the faint ink while empty (as Field), the caret in the accent, the accent ring
 // while typing) with the multi-line behaviour of Praxis's message box. The text wraps at the width. The box is
 // `minLines` high (1 is a Field's 36) and grows with the text to `maxLines`, on the field-growing motion (250 ms),
 // then scrolls, the caret kept in view. Enter makes a new line; Ctrl+Enter sends `submitted(text)` (the app decides
 // what that does with the text); Esc sends `dismissed()` (the app closes the panel or gives the focus away). Tab moves
 // on to the next control, it does not type a tab.
 // `input` is the TextEdit, for selection ranges and keys. `error` puts the ring (always shown) and the caret in the
-// risk ink and says so to a screen reader. `enabled: false`: words and hint in the faint ink, no hover, no caret, no
+// risk ink and says so to a screen reader. `enabled: false`: words in the faint ink, the hint in the quiet ink, no hover, no caret, no
 // keyboard, not editable, and a screen reader hears it as disabled. A screen reader hears a multi-line text entry
 // named by `label`.
 Item {
@@ -106,7 +106,7 @@ Item {
         visible: input.text === "" && input.preeditText === ""
         x: flick.x; y: area.pad
         width: flick.width
-        text: area.hint; ink: area.enabled ? "meta" : "faint"
+        text: area.hint; ink: area.enabled ? "faint" : "quiet"
         wrapMode: Text.Wrap
     }
     HoverHandler { id: hover; enabled: area.enabled; cursorShape: Qt.IBeamCursor }
